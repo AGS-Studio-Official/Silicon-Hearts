@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dfxk2o4mlyvdd"]
+
+[ext_resource type="VideoStream" uid="uid://cqbbrakahvuhn" path="res://AGS Studio/Videos/Intro - Splash/AGS_Studio_Splash_v4.ogv" id="1_0e54w"]
+
+[node name="Control" type="Control" unique_id=1806340197]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=459872072]
+layout_mode = 0
+offset_left = -11.0
+offset_top = 2.0
+offset_right = 1909.0
+offset_bottom = 1082.0
+scale = Vector2(0.60850286, 0.6198826)
+stream = ExtResource("1_0e54w")
+autoplay = true

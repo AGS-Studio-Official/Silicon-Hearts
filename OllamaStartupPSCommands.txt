@@ -1,0 +1,2 @@
+$env:OLLAMA_ORIGINS = "http://tauri.localhost"
+Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Ollama\ollama.exe" -ArgumentList "serve" -WindowStyle Hidden
