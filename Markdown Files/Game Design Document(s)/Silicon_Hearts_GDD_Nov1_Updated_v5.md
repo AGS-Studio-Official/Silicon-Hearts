@@ -50,6 +50,40 @@ The two robots share Flavor EXP overall, but each specializes in different flavo
 
 Employees are special characters with their own stories who can work in the kitchen alongside the robots. They are postponed to a later update, along with the optional side story that requires them. Release 1 has the two robots running the whole restaurant.
 
+## Friendship and Story
+
+### Their friendship
+
+- Samantha Perth and Buddha Johnson are close, best-friend-like companions with a family-like bond.
+- Their friendship dynamic is both playful and comfortable:
+  - They joke around, tease each other, and enjoy friendly competition.
+  - They are comfortable spending quiet time together without needing to fill every silence.
+  - Their interactions should feel natural and familiar.
+
+### Their temporary separation
+
+- Samantha and Buddha usually go on vacations together.
+- On this particular occasion, Samantha had some time off while Buddha was participating in a month-long cooking competition.
+- Buddha was appearing on Samantha's favorite cooking show.
+- The competition hosts wanted to prevent spoilers, meaning Samantha and Buddha could not freely text or call each other about the competition.
+- Their usual communication was therefore limited during that month.
+- This was not caused by an argument or weakening friendship.
+
+### Their reunion
+
+- Before the competition started, Samantha and Buddha planned to meet after it ended.
+- They could discuss this plan beforehand because it did not involve competition spoilers.
+- Both eventually returned home.
+- They planned to reunite the day after Samantha got home.
+- They spent that day casually hanging out and catching up.
+- There was no special event or elaborate activity planned.
+
+### Their shared dream
+
+- Their dream of opening a restaurant featuring food and flavors from around the world developed gradually over time.
+- It grew naturally through their friendship, shared interest in food, and experiences trying different cuisines.
+- It was not a sudden idea.
+
 # Gameplay
 
 Version 1 core: restaurant management and recipe creation, plus whatever the story needs. Details live in the subtabs.
@@ -291,7 +325,7 @@ To be added once Claude come's back online \[Claude, check off the items added\]
 
 - As humans, the two characters were friends. They did everything together and seemed like family, never apart.
 - They were huge foodies who loved to eat and taste food everywhere they went.
-- One day, **[reason still to decide]**, they were separated for quite some time and were constantly checking up on one another.
+- Samantha and Buddha usually go on vacations together, but on one occasion Samantha had time off while Buddha was in a month-long cooking competition on her favorite cooking show. To prevent spoilers, they could not freely text or call each other about the competition, limiting their communication. They were separated for quite some time and were constantly checking up on one another. This was not caused by an argument or weakening friendship.
 - Once they came back together, they were inseparable again, but stronger.
 - They also had a dream of opening the best restaurant in the world, with flavors from countries all around the world together in one place, the restaurant everyone wanted to go to.
 - They saw an ad saying some scientists needed multiple people to help test their experiment, and it paid highly. They signed up immediately: they would be together and would have enough money to start their dream restaurant ($12.5M total, split per person).
@@ -455,6 +489,12 @@ In planning. Coding starts by Sun, Nov 8, 2026.
 # Version History
 
 What changed and when. Newest first.
+
+## Nov 1, 2026 — Story and character decisions approved; friendship, separation, reunion, and shared dream added
+
+- Added approved story and character decisions: Samantha and Buddha's playful-yet-comfortable friendship dynamic, their temporary separation during Buddha's month-long cooking competition (spoiler-restricted communication), their planned casual reunion the day after Samantha got home, and their gradually developed shared dream of a world-flavor restaurant.
+- Replaced the "[reason still to decide]" placeholder in the Prologue with the approved separation reason.
+- Existing character information preserved (Samantha Perth and Buddha Johnson details unchanged).
 
 ## Nov 1, 2026 — Finance system added; "Your Turn" and "Planning for Claude to Write" sections removed
 
