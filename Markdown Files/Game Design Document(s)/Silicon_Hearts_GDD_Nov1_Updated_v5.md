@@ -262,37 +262,78 @@ These are the preferences discussed so far. They are not finalized design decisi
 * FXP is shared overall between the two robots, but each robot specializes in different flavors.
 * Tasting while cooking lets the player adjust seasoning like a real chef, match a dish to what a customer craves, and taste ingredients to discover their flavors.
 
-## Flavors and FXP
+## Flavors and FXP (Version 1)
 
-- Flavors: all of the flavors that exist in the real world.
+- **Core tastes** (level tracks): Sweet, Salty, Sour, Umami, Bitter. Each has its own independent level track.
+- **Flavor notes** (modifiers, no bars): Creamy, Spicy/Heat, Smoky, Aromatic, Simple, and others. These modify dishes but do not have separate level tracks.
+- FXP is shared overall between the two robots, but each robot specializes in different flavors:
+  - Samantha: Sweet, Umami, Spicy/Heat
+  - Buddha: Spicy/Heat, Creamy, Sour, Simple
+- Tasting while cooking lets the player adjust seasoning like a real chef, match a dish to what a customer craves, and taste ingredients to discover their flavors.
 
 ## Agreed FXP formula
 
-- **FXP = category base × recipe-skill multiplier × cooking-quality multiplier × customer taste-grade multiplier.**
-- The recipe category sets the base FXP. The formula has four parts; separate recipe-complexity scoring and complexity-specific weights are removed from the design.
-- Customer taste grade, graded by the first customer served, remains the final multiplier: S ×10, A ×5, B ×3, C ×1, D ×0.5, F ×0.1.
+- **FXP = class base × recipe-skill multiplier × cooking-quality multiplier × customer taste-grade multiplier.**
+- The recipe class sets the base FXP. The formula has four parts; separate recipe-complexity scoring and complexity-specific weights are removed from the design.
+- **Class base (10–100 working range):** Snack 10 / Main 25 / Dessert 25 / Signature 40.
+- **Recipe-skill multiplier:** Reflects recipe-creation skill in that class. Starts at 1.00. Increases by +0.02 per first successful service (B+ or better) of a player-created recipe in that class, counting recipe families not versions. Cap 1.50 (~25 creations). Separate from Cooking-Quality.
+- **Cooking-quality multiplier:** Reflects cooking execution, ingredient handling, and finished-dish culinary quality. Sloppy 0.5 / Poor 1.0 / Good 1.25 / Great 1.5 / Flawless 2.0.
+- **Customer taste-grade multiplier:** Graded by the **first-ever customer served** for that recipe (not first-per-day). Remains the final multiplier: S ×10, A ×5, B ×3, C ×1, D ×0.5, F ×0.1.
 - The formula structure stays fixed; numerical values can be tuned during balancing.
-- The previously discussed 10–100 base-FXP range is a working range, not a finalized value.
 
-## Additional FXP preferences (not yet finalized)
+## FXP award timing
 
-- The recipe-skill multiplier may reflect developed recipe-creation skill. Skill growth could depend on successful completion, execution quality, and customer reaction, with gradual progression, diminishing returns, and milestone rewards.
-- The cooking-quality multiplier may reflect cooking execution, ingredient handling, and finished-dish culinary quality. Detailed rules for this multiplier remain to be defined.
-- Culinary performance goals may affect FXP indirectly through the cooking-quality evaluation. Optional recipe challenges may award additional progression rewards; the exact challenge types and reward rules remain undecided.
-- Do not award FXP merely for experimenting with combinations. Do not add a direct FXP bonus for robot specialties.
-- The two robots may have individual skills and specialties alongside some shared progression benefits. Specialties may improve execution and unlock unique capabilities, including access to advanced techniques, but do not directly increase FXP.
-- Cooperative recipe creation may combine both robots' strengths, enabling combined techniques, better execution, and more recipe possibilities; it does not guarantee a better dish.
+- FXP is awarded on the **first service of a recipe per in-game day**.
+- Repeat servings of the same recipe the same day earn 0 FXP (hard zero, anti-grind).
+- First-ever completion of a recipe earns no separate completion bonus (experimentation alone does not award FXP).
+
+## FXP distribution to core tastes
+
+After the four-part formula is calculated, FXP is distributed to the recipe's tagged core tastes:
+
+| Tag count | Share 1 | Share 2 | Share 3 | Share 4 |
+|---|---|---|---|---|
+| 1 tag | 100% | — | — | — |
+| 2 tags | 55% | 45% | — | — |
+| 3 tags | 40% | 35% | 25% | — |
+| 4 tags | 35% | 30% | 20% | 15% |
+| 5+ tags | Top 4 by ingredient potency receive shares above; extra tags get 0% FXP |
+
+Tag order is determined by ingredient potency at recipe creation and is locked; the player cannot reorder tags to route more FXP to a chosen taste.
+
+## Robot specializations and personal restoration
+
+- **FXP efficiency:** Specialty flavors receive a distribution bonus within the recipe's flavor profile (robot specialization does not override the dish's actual flavor composition).
+- **Personal restoration:** Each robot tracks an individual sensory restoration value (0–100%), separate from flavor levels. Restoration is derived from cumulative flavor progress, weighted by that robot's specializations.
+- Specialization improves progression efficiency and personal perception in specialty flavors, but does not prevent either robot from eventually developing non-specialty flavors.
+- Story events acknowledge restoration progress but do not independently grant FXP or advance restoration.
+
+## Story FXP
+
+- Story FXP is milestone-based and separate from dish FXP.
+- **Story FXP capped at 30%** of total progression needed to max all core tastes.
+- Delivered as targeted per-flavor awards at story beats (e.g., a childhood-dish memory grants +200 Sweet).
+- No single story award can skip more than one flavor level.
+- Story FXP does not bypass cooking gates.
 
 ## Still to define
 
-*How many levels each flavor has; the numerical values for the category base and the recipe-skill, cooking-quality, and customer-grade multipliers; example FXP rewards; which flavors each robot specializes in; and the detailed rules for recipe skill and cooking quality.*
+- Exact per-flavor level thresholds (table to be derived from class base and taste scale).
+- Final base values within the 10–100 range.
+- Pacing targets (time-to-level for focused vs spread play).
+- Which specific flavor notes map to which core tastes.
+- UI preview details for fractional FXP and first-service status.
 
-To be added once Claude come's back online \[Claude, check off the items added\]:
+## Checklist (approved decisions)
 
-- [x] Flavors are all of the flavors in the world IRL
-- [x] FXP uses a four-part formula: category base, recipe-skill multiplier, cooking-quality multiplier, and customer taste-grade multiplier.
-  - [x] Recipe Taste Grade (Graded by 1st customer served, LAST Mult)
-    - [x] S (x10) - A (x5) - B (x3) - C (x1) - D (x0.5) - F (x0.1)
+- [x] Four-part FXP formula: class base, recipe-skill multiplier, cooking-quality multiplier, customer taste-grade multiplier.
+- [x] Customer taste grade: S ×10 / A ×5 / B ×3 / C ×1 / D ×0.5 / F ×0.1, graded by first-ever customer served.
+- [x] FXP shared between robots; individual flavor specializations preserved.
+- [x] Core tastes vs flavor notes distinction for V1 scope.
+- [x] First-service-per-day award timing; repeats same day = 0.
+- [x] Recipe-skill: +0.02 per first B+ service, cap 1.50, separate from cooking quality.
+- [x] Story FXP capped at 30% of total progression.
+- [x] Robot specializations affect efficiency and perception, not direct FXP bonus.
 
 # Roguelike Mode (Optional)
 
@@ -489,6 +530,17 @@ In planning. Coding starts by Sun, Nov 8, 2026.
 # Version History
 
 What changed and when. Newest first.
+
+## Nov 1, 2026 — FXP numerical model approved; flavor taxonomy and award timing locked
+
+- Expanded the Taste (Flavor EXP) section with the approved numerical model: four-part formula (class base × recipe-skill × cooking-quality × customer taste-grade), class base 10–100 range (Snack 10 / Main 25 / Dessert 25 / Signature 40), recipe-skill +0.02 per first B+ service (cap 1.50), cooking-quality grades (Sloppy 0.5 to Flawless 2.0), customer taste-grade S×10 to F×0.1 graded by first-ever customer served.
+- Defined flavor taxonomy for V1: 5 core tastes (Sweet, Salty, Sour, Umami, Bitter) with level tracks, plus flavor notes (Creamy, Spicy/Heat, Smoky, Aromatic, Simple) as modifiers without bars.
+- Set FXP award timing: first service per recipe per day = full FXP; repeats same day = 0.
+- Set FXP distribution: weighted shares by tag count (100%, 55/45, 40/35/25, 35/30/20/15), tag order locked by ingredient potency.
+- Robot specializations: Samantha (Sweet, Umami, Spicy/Heat), Buddha (Spicy/Heat, Creamy, Sour, Simple); affect efficiency and personal perception, not direct FXP bonus.
+- Personal restoration: continuous 0–100% value per robot, separate from flavor levels.
+- Story FXP capped at 30% of total progression; targeted per-flavor awards at story beats; cannot bypass cooking gates.
+- Replaced the Claude checklist with an approved decisions checklist.
 
 ## Nov 1, 2026 — Story and character decisions approved; friendship, separation, reunion, and shared dream added
 
