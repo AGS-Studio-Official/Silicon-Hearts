@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b1f37miq2l0j"]
+
+[ext_resource type="Texture2D" uid="uid://c5lyyvxj07cqe" path="res://GodotIcon.svg" id="1_r0cd5"]
+[ext_resource type="VideoStream" uid="uid://k00so2u8767a" path="res://AGS Studio/Videos/Intro - Splash/Claude_AGS_Studio_Intro_v4.ogv" id="2_g7jf2"]
+[ext_resource type="Script" uid="uid://cysgq74bwnxk1" path="res://MadeWithVideoTimer.cs" id="3_phy2a"]
+
+[node name="Control" type="Control" unique_id=2079271405]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GodotIcon" type="Sprite2D" parent="." unique_id=203545579]
+position = Vector2(281, 414)
+texture = ExtResource("1_r0cd5")
+
+[node name="Label" type="Label" parent="." unique_id=2143828362]
+layout_mode = 0
+offset_left = 284.0
+offset_top = 176.0
+offset_right = 677.0
+offset_bottom = 271.0
+theme_override_font_sizes/font_size = 69
+text = "MADE WITH"
+
+[node name="Label" type="Label" parent="Label" unique_id=230835631]
+layout_mode = 0
+offset_left = 84.0
+offset_top = 216.0
+offset_right = 467.0
+offset_bottom = 271.0
+theme_override_font_sizes/font_size = 40
+text = "Godot Game Engine"
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1736156834]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+stream = ExtResource("2_g7jf2")
+volume_db = -80.0
+speed_scale = 2.0
+autoplay = true
+script = ExtResource("3_phy2a")

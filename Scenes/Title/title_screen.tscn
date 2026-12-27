@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dtwsxswq4eye4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1438b"]
+font_size = 35
+
+[node name="Title Screen" type="Control" unique_id=2144935418]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="." unique_id=67174176]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 15.0
+offset_right = 616.0
+offset_bottom = 116.0
+text = "Silicon Hearts: A Recipe for Tomorrow"
+label_settings = SubResource("LabelSettings_1438b")
+autowrap_mode = 3
+language = "en_US"
+
+[node name="ContinueButton" type="Button" parent="." unique_id=1451860692]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 205.0
+offset_right = 486.0
+offset_bottom = 259.0
+theme_override_font_sizes/font_size = 24
+text = "Continue"
+
+[node name="NewGameButton" type="Button" parent="." unique_id=1587038688]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 139.0
+offset_right = 487.0
+offset_bottom = 193.0
+theme_override_font_sizes/font_size = 24
+text = "New game"
