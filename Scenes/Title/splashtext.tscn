@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfxk2o4mlyvdd"]
 
-[ext_resource type="Script" path="res://Scripts/VideoFinishedSceneSwitcher.cs" id="1_8mdyg"]
 [ext_resource type="VideoStream" uid="uid://k00so2u8767a" path="res://AGS Studio/Videos/Intro - Splash/Claude_AGS_Studio_Intro_v4.ogv" id="1_cpjfr"]
+[ext_resource type="Script" uid="uid://cysgq74bwnxk1" path="res://MadeWithVideoTimer.cs" id="2_8mdyg"]
 
 [node name="Control" type="Control" unique_id=1806340197]
 layout_mode = 3
@@ -20,8 +20,4 @@ offset_bottom = 1082.0
 scale = Vector2(0.60850286, 0.6198826)
 stream = ExtResource("1_cpjfr")
 autoplay = true
-script = ExtResource("1_8mdyg")
-NextScenePath = "res://Scenes/Title/MadeWithGodotSplash.tscn"
-SwitchOnFinished = null
-FadeDuration = null
-HoldBlackDuration = null
+script = ExtResource("2_8mdyg")
